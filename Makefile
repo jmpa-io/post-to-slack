@@ -3,4 +3,4 @@ PROJECT = post-to-slack
 ---: ## ---
 
 # include common targets.
-include $(shell while [[ ! -e .git && $$PWD != / ]]; do cd ..; done; pwd)/Makefile.common.mk
+include $(shell d=$$PWD; while [ ! -e "$$d/.git" ] && [ -n "$$d" ]; do d=$${d%/*}; done; echo "$${d:-/}")/Makefile.common.mk
